@@ -10,7 +10,7 @@ public interface ICategoryRepository
     
     Task<CategoryModel> AddCategory(CategoryModel category);
     
-    Task<CategoryModel> UpdateCategory(CategoryModel category);
+    Task<CategoryModel?> UpdateCategory(CategoryModel category);
     
     Task<CategoryModel?> DeleteCategory(int id);
 }

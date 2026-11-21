@@ -21,7 +21,7 @@ public class WorkshopRepository : IWorkshopRepository
 
     public async Task<WorkshopModel?> GetById(int id)
     {
-        return await _context.Workshop.FindAsync(id);
+        return await _context.Workshop.FirstOrDefaultAsync(w => w.WorkshopId == id);
     }
 
     public async Task<WorkshopModel> Add(WorkshopModel workshop)

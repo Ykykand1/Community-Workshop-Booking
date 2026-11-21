@@ -21,7 +21,7 @@ public class VenueRepository : IVenueRepository
     
     public async Task<VenueModel?>  GetById(int id)
     {
-        return await _context.Venue.FindAsync(id);
+        return await _context.Venue.FirstOrDefaultAsync(v => v.VenueId == id);
     }
 
     public async Task<VenueModel> AddVenue(VenueModel venue)

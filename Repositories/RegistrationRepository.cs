@@ -21,7 +21,7 @@ public class RegistrationRepository : IRegistrationRepository
     
     public async Task<RegistrationModel?> GetRegistrationById(int id)
     {
-        return await _context.Registration.FindAsync(id);
+        return await _context.Registration.FirstOrDefaultAsync(r => r.RegistrationId == id);
     }
 
     public async Task<RegistrationModel> AddRegistration(RegistrationModel registration)

@@ -21,21 +21,23 @@ public class CategoryRepository : ICategoryRepository
 
     public async Task<CategoryModel?> GetCategoryById(int id)
     {
-        return await _context.Category.FindAsync(id);
+        return await _context.Category.FirstOrDefaultAsync(c => c.CategoryId == id);
     }
 
     public async Task<CategoryModel> AddCategory(CategoryModel category)
     {
         await _context.Category.AddAsync(category);
+        //ruajme ndryshimet ne kete context
         await _context.SaveChangesAsync();
         return category;
     }
 
-    public async Task<CategoryModel> UpdateCategory(CategoryModel category)
+    public async Task<CategoryModel?> UpdateCategory(CategoryModel category)
     {
+        
         _context.Category.Update(category);
-        await _context.SaveChangesAsync();
-        return category;
+         await _context.SaveChangesAsync();
+         return category;
     }
 
     public async Task<CategoryModel?> DeleteCategory(int id)
