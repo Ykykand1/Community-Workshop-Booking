@@ -12,6 +12,6 @@ public class CategoryModel
     [StringLength(100)]
     public string CategoryName { get; set; }
     
-    bool isDeleted  { get; set; } =  false;
+    public bool isDeleted  { get; set; } =  false;
     
 }   

@@ -100,6 +100,9 @@ namespace Community_Workshop_Booking.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<bool>("isDeleted")
+                        .HasColumnType("bit");
+
                     b.HasKey("CategoryId");
 
                     b.ToTable("Category");
@@ -124,6 +127,9 @@ namespace Community_Workshop_Booking.Data.Migrations
 
                     b.Property<int>("WorkshopId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("isDeleted")
+                        .HasColumnType("bit");
 
                     b.HasKey("RegistrationId");
 
@@ -150,6 +156,9 @@ namespace Community_Workshop_Booking.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("isDeleted")
+                        .HasColumnType("bit");
 
                     b.HasKey("VenueId");
 

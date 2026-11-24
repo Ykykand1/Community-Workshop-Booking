@@ -17,8 +17,8 @@ public class RegistrationModel
     public int UserId { get; set; }
     
     public DateTime RegisteredAt { get; set; } = DateTime.UtcNow;
+
+    public RegistrationStatus Status { get; set; } = RegistrationStatus.Active;
     
-    public RegistrationStatus Status { get; set; }
-    
-    bool isDeleted  { get; set; } =  false;
+    public bool isDeleted  { get; set; } =  false;
 }

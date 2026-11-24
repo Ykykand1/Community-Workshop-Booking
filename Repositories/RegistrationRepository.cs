@@ -50,6 +50,4 @@ public class RegistrationRepository : IRegistrationRepository
         await _context.SaveChangesAsync();
         return registration;
     }
-    
-    
 }

@@ -14,5 +14,5 @@ public class VenueModel
     
     public int MaxCapacity { get; set; }
   
-    bool isDeleted  { get; set; } =  false;
+    public bool isDeleted  { get; set; } =  false;
 }

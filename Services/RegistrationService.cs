@@ -1,3 +1,4 @@
+using System.Text;
 using Community_Workshop_Booking.Models;
 using Community_Workshop_Booking.Models.RegistrationDTO;
 using Community_Workshop_Booking.Repositories.Interfaces;
@@ -90,5 +91,25 @@ public class RegistrationService : IRegistrationService
 
         await _registrationRepository.DeleteRegistration(registration.RegistrationId);
         return true;
+    }
+
+    public async Task<byte[]> ExportRegistrationToCsv()
+    {
+        var registrations = await _registrationRepository.GetAllRegistrations();
+        var file = new StringBuilder();
+
+        file.AppendLine("RegistrationID , WorkshopID , UserID , RegisterdAt , Status");
+        foreach (var registration in registrations)
+        {
+            file.AppendLine(
+                $"{registration.RegistrationId}," +
+                $"{registration.WorkshopId}," +
+                $"{registration.UserId}," +
+                $"{registration.RegisteredAt}," +
+                $"{registration.Status}"
+            );
+        }
+        
+        return Encoding.UTF8.GetBytes(file.ToString());
     }
 }

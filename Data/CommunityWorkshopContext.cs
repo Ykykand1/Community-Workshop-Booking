@@ -8,11 +8,14 @@ namespace Community_Workshop_Booking.Data;
 public class CommunityWorkshopContext(DbContextOptions<CommunityWorkshopContext> options)
     : IdentityDbContext<ApplicationUser>(options)
 {
-    // protected override void OnModelCreating(ModelBuilder builder)
-    // {
-    //     base.OnModelCreating(builder);
-    //     builder.Entity<Workshop>().HasQueryFilter(w => !.w.IsDeleted)
-    // }
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+        builder.Entity<WorkshopModel>().HasQueryFilter(w => !w.isDeleted);
+        builder.Entity<VenueModel>().HasQueryFilter(v => !v.isDeleted);
+        builder.Entity<CategoryModel>().HasQueryFilter(c => !c.isDeleted);
+        builder.Entity<RegistrationModel>().HasQueryFilter(r => !r.isDeleted);
+    }
     
     public DbSet<CategoryModel> Category { get; set; }
     

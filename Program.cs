@@ -7,6 +7,7 @@ using Community_Workshop_Booking.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
+
 var builder = WebApplication.CreateBuilder(args);
 //regjistrojme CommunityWorkshopContext ne Program
 var connstring =  builder.Configuration.GetConnectionString("Connection");
@@ -21,7 +22,12 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => options.S
     .AddEntityFrameworkStores<CommunityWorkshopContext>()
     .AddDefaultTokenProviders();
 
-//implemenotojme Services dhe Repositories
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddAntiforgery();
+//implemenotojme Services dhe Repositories''
 builder.Services.AddScoped<ICategoryRepository , CategoryRepository>();
 builder.Services.AddScoped<IRegistrationRepository , RegistrationRepository>();
 builder.Services.AddScoped<IVenueRepository , VenueRepository>();
@@ -33,7 +39,7 @@ builder.Services.AddScoped<IVenueService , VenueService>();
 builder.Services.AddScoped<IWorkshopService , WorkshopService>();
 
 var app = builder.Build();
-
+// app.MigrateDatabase();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -41,13 +47,14 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-
-
-app.UseAntiforgery();
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
+
 app.UseAuthorization();
+
+app.UseAntiforgery();
+
 app.MapControllers();
 
 app.Run();
