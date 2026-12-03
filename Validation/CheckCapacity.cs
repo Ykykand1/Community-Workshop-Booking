@@ -15,18 +15,14 @@ public class CheckCapacityAttribute : ValidationAttribute
         if (database is null) return ValidationResult.Success;
 
         var capacity = (int)value;
-        if (validationContext.ObjectInstance is WorkshopModel model)
-        {
-            if (capacity != null)
-            {
-                var venue= database.Venue.FirstOrDefault(v => v.VenueId == model.VenueId );
+        if (validationContext.ObjectInstance is not WorkshopModel model) return ValidationResult.Success;
+        if (capacity == null) return ValidationResult.Success;
+        var venue= database.Venue.FirstOrDefault(v => v.VenueId == model.VenueId );
 
-                if (venue is not null && capacity > venue.MaxCapacity)
-                {
-                    return new ValidationResult("Kapaciteti nuk mund te jete me i madhe se kapaciteti maksimal");
-                } 
-            }
-        } 
+        if (venue is not null && capacity > venue.MaxCapacity)
+        {
+            return new ValidationResult("Kapaciteti nuk mund te jete me i madhe se kapaciteti maksimal");
+        }
         return ValidationResult.Success;
     }
 }

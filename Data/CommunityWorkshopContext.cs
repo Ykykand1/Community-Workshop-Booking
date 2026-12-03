@@ -15,6 +15,16 @@ public class CommunityWorkshopContext(DbContextOptions<CommunityWorkshopContext>
         builder.Entity<VenueModel>().HasQueryFilter(v => !v.IsDeleted);
         builder.Entity<CategoryModel>().HasQueryFilter(c => !c.IsDeleted);
         builder.Entity<RegistrationModel>().HasQueryFilter(r => !r.IsDeleted);
+        
+        builder.Entity<WorkshopModel>()
+            //workshopi ka nje organizator
+            .HasOne(w => w.Organizer)
+            //perdoruesi aktual mund te ket shume workshope
+            .WithMany()
+            //kolona qe mban lidhje me perdoruesin FK
+            .HasForeignKey(w => w.OrganizerId)
+            //nese provohet te fshihet databaza nuk e lejon pasi useri mund te kete ende workshope
+            .OnDelete(DeleteBehavior.Restrict);
     }
     
     public DbSet<CategoryModel> Category { get; set; }

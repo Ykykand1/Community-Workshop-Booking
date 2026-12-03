@@ -10,10 +10,8 @@ public class CheckTimeAttribute : ValidationAttribute
         if (value is null) return ValidationResult.Success;
         var date = (DateTime)value;
 
-        if (date < DateTime.UtcNow)
-        {
-            return new ValidationResult("Data e regjistrimit nuk mund te jete me e vogel se data aktuale ");
-        }
-        return ValidationResult.Success;
+        return date < DateTime.UtcNow  ? new ValidationResult("Data e regjistrimit nuk mund te jete me e vogel se data aktuale ")
+            :  ValidationResult.Success;
+        
     }
 }

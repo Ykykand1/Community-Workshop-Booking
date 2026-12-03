@@ -6,11 +6,10 @@ using System.ComponentModel.DataAnnotations;
 
 public enum WorkshopStatus
 {
-    Unknown = 0,
-    Draft = 1,
-    Published = 2,
-    Completed = 3,
-    Cancelled = 4   
+    Draft = 0,
+    Published = 1,
+    Completed = 2,
+    Cancelled = 3   
 }
 
 public class WorkshopModel
@@ -35,20 +34,19 @@ public class WorkshopModel
     [Precision(10 , 2)]
     public decimal Price { get; set; }
     
-    public WorkshopStatus Status {get; set;}
+    public WorkshopStatus Status {get; set;} =  WorkshopStatus.Draft;
 
     public CategoryModel Category { get; set; } = null!;
     
     public int CategoryId { get; set; }
     
-    public VenueModel? Venue { get; set; }
+    public VenueModel Venue { get; set; }
     
-    public int  VenueId{get; set;}
-    
-    public RegistrationModel? Registration { get; set; }
-    
-    [ForeignKey(nameof(Registration))]
-    public int OrganizerId{get; set;}
+    public int VenueId{get; set;}
+
+    public ApplicationUser Organizer { get; set; } = null!;
+
+    [ForeignKey("Organizer")] public string OrganizerId { get; set; } = null!;
     
     public bool IsDeleted  { get; set; } =  false;
 }

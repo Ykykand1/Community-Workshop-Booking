@@ -26,5 +26,5 @@ public class CreateWorkshop
     
     public int VenueId {get; set;}
     
-    public int OrganizerId {get; set;}
+    public string OrganizerId {get; set;}
 }

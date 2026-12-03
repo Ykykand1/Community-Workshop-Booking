@@ -17,17 +17,19 @@ builder.Services.AddDbContext<CommunityWorkshopContext>(options =>
     options.UseSqlServer(connstring)
     );
 
+//shtimi i IdentityUser dhe Role ne DI (Dependency Injection)
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => options.SignIn
     .RequireConfirmedAccount = false )
     .AddEntityFrameworkStores<CommunityWorkshopContext>()
     .AddDefaultTokenProviders();
+
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddAntiforgery();
-//implemenotojme Services dhe Repositories''
+//implemenotojme Services dhe Repositories
 builder.Services.AddScoped<ICategoryRepository , CategoryRepository>();
 builder.Services.AddScoped<IRegistrationRepository , RegistrationRepository>();
 builder.Services.AddScoped<IVenueRepository , VenueRepository>();
@@ -37,9 +39,15 @@ builder.Services.AddScoped<ICategoryService , CategoryService>();
 builder.Services.AddScoped<IRegistrationService , RegistrationService>();
 builder.Services.AddScoped<IVenueService , VenueService>();
 builder.Services.AddScoped<IWorkshopService , WorkshopService>();
+builder.Services.AddScoped<AuthorizationService>();
 
 var app = builder.Build();
-// app.MigrateDatabase();
+
+//shtimi i IdentitySeeder
+using (var scope = app.Services.CreateScope())
+{
+    await IdentitySeeder.SeedRoles(scope.ServiceProvider);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

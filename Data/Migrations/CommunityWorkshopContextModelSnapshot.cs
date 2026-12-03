@@ -34,6 +34,10 @@ namespace Community_Workshop_Booking.Data.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -135,6 +139,8 @@ namespace Community_Workshop_Booking.Data.Migrations
 
                     b.HasIndex("UserId");
 
+                    b.HasIndex("WorkshopId");
+
                     b.ToTable("Registration");
                 });
 
@@ -189,8 +195,9 @@ namespace Community_Workshop_Booking.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<int>("OrganizerId")
-                        .HasColumnType("int");
+                    b.Property<string>("OrganizerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<decimal>("Price")
                         .HasPrecision(10, 2)
@@ -213,8 +220,7 @@ namespace Community_Workshop_Booking.Data.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.HasIndex("OrganizerId")
-                        .IsUnique();
+                    b.HasIndex("OrganizerId");
 
                     b.HasIndex("VenueId");
 
@@ -362,7 +368,15 @@ namespace Community_Workshop_Booking.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Community_Workshop_Booking.Models.WorkshopModel", "Workshop")
+                        .WithMany()
+                        .HasForeignKey("WorkshopId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("User");
+
+                    b.Navigation("Workshop");
                 });
 
             modelBuilder.Entity("Community_Workshop_Booking.Models.WorkshopModel", b =>
@@ -373,10 +387,10 @@ namespace Community_Workshop_Booking.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Community_Workshop_Booking.Models.RegistrationModel", "Registration")
-                        .WithOne("Workshop")
-                        .HasForeignKey("Community_Workshop_Booking.Models.WorkshopModel", "OrganizerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                    b.HasOne("Community_Workshop_Booking.Models.ApplicationUser", "Organizer")
+                        .WithMany()
+                        .HasForeignKey("OrganizerId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Community_Workshop_Booking.Models.VenueModel", "Venue")
@@ -387,7 +401,7 @@ namespace Community_Workshop_Booking.Data.Migrations
 
                     b.Navigation("Category");
 
-                    b.Navigation("Registration");
+                    b.Navigation("Organizer");
 
                     b.Navigation("Venue");
                 });
@@ -441,11 +455,6 @@ namespace Community_Workshop_Booking.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("Community_Workshop_Booking.Models.RegistrationModel", b =>
-                {
-                    b.Navigation("Workshop");
                 });
 #pragma warning restore 612, 618
         }

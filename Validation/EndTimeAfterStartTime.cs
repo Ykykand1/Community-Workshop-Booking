@@ -13,10 +13,6 @@ public class EndTimeAfterStartTimeAttribute : ValidationAttribute
         var workshop = validationContext.ObjectInstance as WorkshopModel;
         
         var endTime = (DateTime) value;
-        if (endTime <= workshop.StartTime)
-        {
-            return new ValidationResult("EndTime nuk mund te jete pas ores se fillimit");
-        }
-        return ValidationResult.Success;
+        return endTime <= workshop.StartTime ? new ValidationResult("EndTime nuk mund te jete pas ores se fillimit") : ValidationResult.Success;
     }
 }
