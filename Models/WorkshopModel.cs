@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace Community_Workshop_Booking.Models;
@@ -18,14 +19,15 @@ public class WorkshopModel
     public int WorkshopId { get; set; }
     
     [StringLength(70)]
-    public string Title { get; set; }
+    public string? Title { get; set; }
     
     [StringLength(100)]
-    public string Description { get; set; }
+    public string? Description { get; set; }
     
     public DateTime StartTime { get; set; }
         
     public DateTime EndTime { get; set; }
+    
     
     public int Capacity { get; set; }
     
@@ -35,11 +37,18 @@ public class WorkshopModel
     
     public WorkshopStatus Status {get; set;}
 
+    public CategoryModel Category { get; set; } = null!;
+    
     public int CategoryId { get; set; }
+    
+    public VenueModel? Venue { get; set; }
     
     public int  VenueId{get; set;}
     
+    public RegistrationModel? Registration { get; set; }
+    
+    [ForeignKey(nameof(Registration))]
     public int OrganizerId{get; set;}
     
-    public bool isDeleted  { get; set; } =  false;
+    public bool IsDeleted  { get; set; } =  false;
 }

@@ -48,7 +48,8 @@ public class CategoryRepository : ICategoryRepository
             return null;
         }
 
-        _context.Category.Remove(category);
+        category.IsDeleted = true;
+        //_context.Category.Remove(category);
         await  _context.SaveChangesAsync();
         return category;
     }

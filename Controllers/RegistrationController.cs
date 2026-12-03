@@ -63,4 +63,20 @@ public class RegistrationController : ControllerBase
         await _registrationService.DeleteRegistration(id);
         return Ok();
     }
+
+    //funskion i cili merr tere regjistrimet ne nje file csv dhe mund ti shkarkosh
+    [HttpGet("download-file-registration-all")]
+    public async Task<ActionResult> GetAllRegistrationsDownload()
+    {
+        var registrationsFile = await _registrationService.ExportRegistrationToCsv();
+        //kthejme nje file te ri
+        return File(
+            //1)permbajtjet e filet
+            registrationsFile,
+            //2)tipi i permbajtjes (csv)
+            "text/csv",
+            //3) emri i dokumentit kur shkarkohet
+            "registrations.csv"
+            );
+    }
 }

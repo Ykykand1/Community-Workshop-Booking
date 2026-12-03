@@ -7,12 +7,12 @@ public class VenueModel
     public  int VenueId { get; set; }
     
     [StringLength(100)]
-    public string Name { get; set; }
+    public string? Name { get; set; }
     
     [StringLength(100)]
-    public string Address { get; set; }
+    public string? Address { get; set; }
     
     public int MaxCapacity { get; set; }
   
-    public bool isDeleted  { get; set; } =  false;
+    public bool IsDeleted  { get; set; } =  false;
 }

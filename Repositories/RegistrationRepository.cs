@@ -46,7 +46,8 @@ public class RegistrationRepository : IRegistrationRepository
             return null;
         }
         
-        _context.Registration.Remove(registration);
+        registration.IsDeleted = true;
+        //_context.Registration.Remove(registration);
         await _context.SaveChangesAsync();
         return registration;
     }

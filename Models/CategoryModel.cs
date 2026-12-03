@@ -1,4 +1,5 @@
 using System.ComponentModel.Design;
+using Community_Workshop_Booking.Validation;
 
 namespace Community_Workshop_Booking.Models;
 using System.ComponentModel.DataAnnotations;
@@ -9,9 +10,9 @@ public class CategoryModel
     [Key]
     public int CategoryId { get; set; }
     
-    [StringLength(100)]
-    public string CategoryName { get; set; }
+    [StringLength(100) , UniqueName]
+    public string? CategoryName { get; set; }
     
-    public bool isDeleted  { get; set; } =  false;
+    public bool IsDeleted  { get; set; } =  false;
     
 }   

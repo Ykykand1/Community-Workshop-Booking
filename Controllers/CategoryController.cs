@@ -20,11 +20,6 @@ public class CategoryController : ControllerBase
     public async Task<ActionResult<List<ReadCategory>>> GetCategories()
     {
         var result = await _categoryService.GetAllCategories();
-        if (result == null)
-        {
-            return NotFound("Nuk u gjenden kategori");
-        }
-
         return Ok(result);
     }
 

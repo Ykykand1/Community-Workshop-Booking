@@ -11,10 +11,10 @@ public class CommunityWorkshopContext(DbContextOptions<CommunityWorkshopContext>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-        builder.Entity<WorkshopModel>().HasQueryFilter(w => !w.isDeleted);
-        builder.Entity<VenueModel>().HasQueryFilter(v => !v.isDeleted);
-        builder.Entity<CategoryModel>().HasQueryFilter(c => !c.isDeleted);
-        builder.Entity<RegistrationModel>().HasQueryFilter(r => !r.isDeleted);
+        builder.Entity<WorkshopModel>().HasQueryFilter(w => !w.IsDeleted);
+        builder.Entity<VenueModel>().HasQueryFilter(v => !v.IsDeleted);
+        builder.Entity<CategoryModel>().HasQueryFilter(c => !c.IsDeleted);
+        builder.Entity<RegistrationModel>().HasQueryFilter(r => !r.IsDeleted);
     }
     
     public DbSet<CategoryModel> Category { get; set; }

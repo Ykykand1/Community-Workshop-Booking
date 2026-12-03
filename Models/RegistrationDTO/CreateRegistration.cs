@@ -8,7 +8,7 @@ public class CreateRegistration
     public int WorkshopId { get; set; }
     
     [Required]
-    public int UserId { get; set; }
+    public string UserId { get; set; }
 
     public RegistrationStatus Status { get; set; }
 }

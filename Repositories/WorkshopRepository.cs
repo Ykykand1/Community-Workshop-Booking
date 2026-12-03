@@ -49,7 +49,8 @@ public class WorkshopRepository : IWorkshopRepository
             return null;
         }
 
-        _context.Workshop.Remove(workshop);
+        workshop.IsDeleted = true;
+        //_context.Workshop.Remove(workshop);
         await _context.SaveChangesAsync();
         return workshop;
     }

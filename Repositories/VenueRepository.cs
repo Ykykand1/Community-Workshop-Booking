@@ -48,7 +48,8 @@ public class VenueRepository : IVenueRepository
             return null;
         }
  
-        _context.Venue.Remove(venue);
+        venue.IsDeleted = true;
+        //_context.Venue.Remove(venue);
         await _context.SaveChangesAsync();
         return venue;
     }
