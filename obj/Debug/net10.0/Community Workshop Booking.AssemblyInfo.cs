@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Community Workshop Booking")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f19a02705f09228a108ab95c648bc2a061a2a22")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4866e43f9516a92820a5744e7d32237ce83171d4")]
 [assembly: System.Reflection.AssemblyProductAttribute("Community Workshop Booking")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Community Workshop Booking")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
