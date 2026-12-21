@@ -7,8 +7,16 @@ namespace Community_Workshop_Booking.Services;
 
 public class AuthorizationService
 {
-    
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly SignInManager<ApplicationUser> _signInManager;
+
+    public AuthorizationService(
+        UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager)
+    {
+        _userManager = userManager;
+        _signInManager = signInManager;
+    }
     public async Task<IdentityResult> Register(RegisterDto dto )
     {
         //krijojme user me username , email display name
@@ -30,4 +38,5 @@ public class AuthorizationService
         }
         return result;
     }
+    
 }

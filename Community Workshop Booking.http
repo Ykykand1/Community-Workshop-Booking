@@ -2,6 +2,3 @@
 
 GET {{Community_Workshop_Booking_HostAddress}}/weatherforecast/
 Accept: application/json
-
-###
-    

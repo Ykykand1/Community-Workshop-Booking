@@ -2,7 +2,7 @@ using Community_Workshop_Booking.Models;
 using Community_Workshop_Booking.Models.WorkshopDTO;
 using Community_Workshop_Booking.Repositories.Interfaces;
 using Community_Workshop_Booking.Services.Interfaces;
-using Microsoft.Identity.Client;
+// using Microsoft.Identity.Client;
 
 namespace Community_Workshop_Booking.Services;
 
