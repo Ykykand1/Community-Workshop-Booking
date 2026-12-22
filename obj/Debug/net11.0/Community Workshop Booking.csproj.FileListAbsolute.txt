@@ -170,3 +170,4 @@ C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Wor
 C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net11.0\Communit.579A7110.Up2Date
 C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net11.0\Community Workshop Booking.genruntimeconfig.cache
 C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net11.0\ref\Community Workshop Booking.dll
+C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

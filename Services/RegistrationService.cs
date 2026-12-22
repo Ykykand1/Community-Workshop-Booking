@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Community_Workshop_Booking.Models;
 using Community_Workshop_Booking.Models.RegistrationDTO;
@@ -101,12 +102,11 @@ public class RegistrationService : IRegistrationService
         file.AppendLine("RegistrationID , WorkshopID , UserID , RegisterdAt , Status");
         foreach (var registration in registrations)
         {
-            file.AppendLine(
-                $"{registration.RegistrationId}," +
-                $"{registration.WorkshopId}," +
-                $"{registration.UserId}," +
-                $"{registration.RegisteredAt}," +
-                $"{registration.Status}"
+            file.AppendLine(CultureInfo.InvariantCulture, $"{registration.RegistrationId}," +
+                                                          $"{registration.WorkshopId}," +
+                                                          $"{registration.UserId}," +
+                                                          $"{registration.RegisteredAt}," +
+                                                          $"{registration.Status}"
             );
         }
         

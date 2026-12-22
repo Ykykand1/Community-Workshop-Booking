@@ -1,6 +1,7 @@
 using Community_Workshop_Booking.Models;
 using Community_Workshop_Booking.Models.RegisterUserDTO;
 using Community_Workshop_Booking.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Community_Workshop_Booking.Controllers;
@@ -28,4 +29,21 @@ public class AuthenticationController : ControllerBase
         return Ok("Perdoruesi u krijua me sukses");
     }
 
+    [AllowAnonymous]
+    [HttpPost("login")]
+    public async Task<IActionResult> Login([FromBody] LoginDto dto)
+    {
+        var user = await _authorizationService.Login(dto);
+        if (user == null)
+        {
+            return Unauthorized("Email ose pasword i gabuar");
+        }
+
+        return Ok(new
+        {
+            accessToken = user,
+            tokenType = "Bearer",
+            expires = 10800
+        });
+    }
 }
