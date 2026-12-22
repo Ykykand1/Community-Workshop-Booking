@@ -14,4 +14,5 @@ public interface IRegistrationRepository
     
     Task<RegistrationModel?> DeleteRegistration(int id);
     
+    Task<bool> IsUserRegistered(string idUser, int workshopId);
 }

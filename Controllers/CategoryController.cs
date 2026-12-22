@@ -1,6 +1,7 @@
 using Community_Workshop_Booking.Models;
 using Community_Workshop_Booking.Models.CategoryDTO;
 using Community_Workshop_Booking.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Community_Workshop_Booking.Controllers;
@@ -23,7 +24,8 @@ public class CategoryController : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("registration/{id}")]
+    
+    [HttpGet("category/{id}")]
     public async Task<ActionResult<ReadCategory>> GetCategoryById(int id)
     {
         var category = await _categoryService.GetCategoryById(id);
@@ -34,13 +36,15 @@ public class CategoryController : ControllerBase
         return Ok(category);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("create-category")]
-    public async Task<ActionResult<CreateCategory>> AddCategory([FromBody] CreateCategory categoryDto)
-    {
+    public async Task<ActionResult<CreateCategory>> AddCategory([FromBody] CreateCategory categoryDto )
+    { 
         var category = await _categoryService.AddCategory(categoryDto);
         return Ok(category);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("update-category/{id}")]
     public async Task<ActionResult<UpdateCategory>> UpdateCategory(int id , [FromBody] UpdateCategory categoryDto)
     {
@@ -53,6 +57,7 @@ public class CategoryController : ControllerBase
         return Ok(categoryUpdated);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("delete-category/{id}")]
     public async Task<ActionResult> DeleteCategory(int id)
     {

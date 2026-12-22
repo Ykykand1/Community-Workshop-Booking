@@ -167,3 +167,22 @@ C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Wor
 C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\Community Workshop Booking.genruntimeconfig.cache
 C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\ref\Community Workshop Booking.dll
 C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\Community Workshop Booking.sourcelink.json
+C:\Users\User\AppData\Local\Temp\CommunityWorkshopBuild\appsettings.Development.json
+C:\Users\User\AppData\Local\Temp\CommunityWorkshopBuild\appsettings.json
+C:\Users\User\AppData\Local\Temp\CommunityWorkshopBuild\Community Workshop Booking.staticwebassets.endpoints.json
+C:\Users\User\AppData\Local\Temp\CommunityWorkshopBuild\Community Workshop Booking.deps.json
+C:\Users\User\AppData\Local\Temp\CommunityWorkshopBuild\Community Workshop Booking.runtimeconfig.json
+C:\Users\User\AppData\Local\Temp\CommunityWorkshopBuild\Community Workshop Booking.dll
+C:\Users\User\AppData\Local\Temp\CommunityWorkshopBuild\Community Workshop Booking.pdb
+C:\Users\User\AppData\Local\Temp\WorkshopRunDiagnosis\appsettings.Development.json
+C:\Users\User\AppData\Local\Temp\WorkshopRunDiagnosis\appsettings.json
+C:\Users\User\AppData\Local\Temp\WorkshopRunDiagnosis\Community Workshop Booking.staticwebassets.endpoints.json
+C:\Users\User\AppData\Local\Temp\WorkshopRunDiagnosis\Community Workshop Booking.deps.json
+C:\Users\User\AppData\Local\Temp\WorkshopRunDiagnosis\Community Workshop Booking.runtimeconfig.json
+C:\Users\User\AppData\Local\Temp\WorkshopRunDiagnosis\Community Workshop Booking.dll
+C:\Users\User\AppData\Local\Temp\WorkshopRunDiagnosis\Community Workshop Booking.pdb
+C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+C:\Users\User\OneDrive\Desktop\Projekte\Community Workshop Booking\Community Workshop Booking\obj\Debug\net10.0\HotReload\browser-tools-key.private.json

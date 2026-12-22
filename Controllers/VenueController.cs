@@ -1,5 +1,6 @@
 using Community_Workshop_Booking.Models.VenueDTO;
 using Community_Workshop_Booking.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Community_Workshop_Booking.Controllers;
@@ -28,11 +29,12 @@ public class VenueController : ControllerBase
         var venue = await _venueService.GetVenueById(id);
         if (venue == null)
         {
-            return NotFound($"Venue me id {id} nnuk u gjend");
+            return NotFound($"Venue me id {id} nuk u gjend");
         }
         return Ok(venue);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("create-venue")]
     public async Task<ActionResult<CreateVenue>> CreateVenue([FromBody] CreateVenue venueDto)
     {
@@ -40,6 +42,7 @@ public class VenueController : ControllerBase
         return Created($"/api/venue/{venueDto.Name}",venue);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("update-venue")]
     public async Task<ActionResult> UpdateVenue(int id, [FromBody] UpdateVenue venueDto)
     {
@@ -52,6 +55,7 @@ public class VenueController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("delete-venue/{id}")]
     public async Task<ActionResult> DeleteVenue(int id)
     {

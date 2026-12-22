@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Community_Workshop_Booking.Models;
 using Community_Workshop_Booking.Models.RegistrationDTO;
@@ -54,6 +55,12 @@ public class RegistrationService : IRegistrationService
 
     public async Task<CreateRegistration> CreateRegistration(CreateRegistration registrationDto)
     {
+        bool registered = await _registrationRepository.IsUserRegistered(registrationDto.UserId, registrationDto.WorkshopId);
+        if (registered)
+        {
+            throw new InvalidOperationException("Regjistrimi ekziston tashme");
+        }
+        
         var registration = new RegistrationModel
         {
            WorkshopId = registrationDto.WorkshopId,
@@ -101,12 +108,11 @@ public class RegistrationService : IRegistrationService
         file.AppendLine("RegistrationID , WorkshopID , UserID , RegisterdAt , Status");
         foreach (var registration in registrations)
         {
-            file.AppendLine(
-                $"{registration.RegistrationId}," +
-                $"{registration.WorkshopId}," +
-                $"{registration.UserId}," +
-                $"{registration.RegisteredAt}," +
-                $"{registration.Status}"
+            file.AppendLine(CultureInfo.InvariantCulture, $"{registration.RegistrationId}," +
+                                                          $"{registration.WorkshopId}," +
+                                                          $"{registration.UserId}," +
+                                                          $"{registration.RegisteredAt}," +
+                                                          $"{registration.Status}"
             );
         }
         
