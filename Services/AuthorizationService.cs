@@ -56,6 +56,7 @@ public class AuthorizationService
             return null;
         }
 
+        //ruajtja e informacionit te userit ne token
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.Id),
@@ -64,32 +65,46 @@ public class AuthorizationService
         };
 
         var roles = await _userManager.GetRolesAsync(user);
+        //kalojme ne cdo rrjesht dhe krijojme nje claim per cdo rol
+        //perdoret per te verifikuar rolin e perdoruesin ne Controller
         claims.AddRange(roles.Select(r => new Claim(ClaimTypes.Role, r)));
         
+        //Konfigurimet E JWT
+        //marrim kush e ka krijuar tokenin
         var issuer = _configuration["JWT:Issuer"] 
                      ?? throw new InvalidOperationException("Issuer mungon");
-        
+        //per ke eshte krijuar tokeni
         var audience = _configuration["JWT:Audience"] 
                      ?? throw new InvalidOperationException("Audience mungon");
-        
+        //celesi sekret i cili perdoret per nenshkrimin e tokenit
         var secretKey = _configuration["JWT:Key"] 
                      ?? throw new InvalidOperationException("Key mungon");
         
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
+        //percakotojme se si do nenshkruhet token
         var signInCredentials = new SigningCredentials
         (
+            // 1) celesi
             key, 
+            //2) algoritmi qe ndihmon per nenshkrimin
             SecurityAlgorithms.HmacSha256Signature
         );
 
+        //krijimi i tokenit me parametrat e dhene
         var jwt = new JwtSecurityToken(
+            //indentifikon krijuesin e tokenit
             issuer: issuer,
+            //identidikon marresin qe do i jepet
             audience: audience,
+            //permban info e userit
             claims: claims,
+            //sa kohe do te zgjasi tokeni
             expires: DateTime.UtcNow.AddHours(3),
+            //percakton se si do nenshkruhet tokeni
             signingCredentials: signInCredentials
         );
 
+        //kthejme tokenin nga objekt ne stringe
         return  new JwtSecurityTokenHandler().WriteToken(jwt);
     }
 }

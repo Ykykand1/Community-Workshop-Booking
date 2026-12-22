@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Community Workshop Booking")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0950518e25505bdaa1a436261c143a9f40af89af")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c0740959d1d9bad09a09a835cc6be836ef7480c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("Community Workshop Booking")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Community Workshop Booking")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

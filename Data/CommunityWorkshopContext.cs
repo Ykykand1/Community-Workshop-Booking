@@ -25,6 +25,9 @@ public class CommunityWorkshopContext(DbContextOptions<CommunityWorkshopContext>
             .HasForeignKey(w => w.OrganizerId)
             //nese provohet te fshihet databaza nuk e lejon pasi useri mund te kete ende workshope
             .OnDelete(DeleteBehavior.Restrict);
+        
+        builder.Entity<RegistrationModel>().HasIndex(r => new {r.UserId , r.WorkshopId})
+            .IsUnique();
     }
     
     public DbSet<CategoryModel> Category { get; set; }

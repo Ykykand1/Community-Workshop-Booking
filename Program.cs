@@ -29,21 +29,33 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => options.S
 
 builder.Services.AddAuthentication(options =>
 {
+    //percakton metoden qe do te perdoret per te autentifikuar userin
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    //menyra se si do te pergjigjet serveri nese useri nuk eshte i autentifikuar
     options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    //vendos jwt bearer si skemen e perzgjedhur te autentifikimit
     options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+    
+    //regullat qe duhet te plotesij jwt per te qene e  vlefshme
 }).AddJwtBearer(options =>
 {
     options.TokenValidationParameters = new TokenValidationParameters
     {
+        //percakton kus duhet ta kete leshuar token
         ValidIssuer = builder.Configuration["JWT:Issuer"],
+        //cilin marres i eshte drejtuar tokeni
         ValidAudience = builder.Configuration["JWT:Audience"],
+        //celesi qe perdor servier per verifikimin e nenshkrimit 
         IssuerSigningKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"])
+            Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]!)
         ),
+        //nese tokeni i leshuar nga issueri i pritur
         ValidateIssuer = true,
+        //nese tokeni ka audiencen e sakte
         ValidateAudience = true,
+        //nese tokeni eshte brenda afatit te vlefshmerise
         ValidateLifetime = true,
+        //aktivizon validimin e celesit te nenshkrimit
         ValidateIssuerSigningKey = true,
     };
 });

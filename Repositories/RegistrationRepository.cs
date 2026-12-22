@@ -51,4 +51,10 @@ public class RegistrationRepository : IRegistrationRepository
         await _context.SaveChangesAsync();
         return registration;
     }
+
+    public async Task<bool> IsUserRegistered(string idUser, int workshopId)
+    {
+        //kontrolojme nese useri eshte regjistruar ne workshop
+        return await _context.Registration.AnyAsync(r => r.UserId == idUser && r.WorkshopId == workshopId);
+    }
 }

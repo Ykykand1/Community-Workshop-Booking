@@ -55,6 +55,12 @@ public class RegistrationService : IRegistrationService
 
     public async Task<CreateRegistration> CreateRegistration(CreateRegistration registrationDto)
     {
+        bool registered = await _registrationRepository.IsUserRegistered(registrationDto.UserId, registrationDto.WorkshopId);
+        if (registered)
+        {
+            throw new InvalidOperationException("Regjistrimi ekziston tashme");
+        }
+        
         var registration = new RegistrationModel
         {
            WorkshopId = registrationDto.WorkshopId,
