@@ -14,6 +14,5 @@ public interface IRegistrationService
     
     Task<bool> DeleteRegistration(int id);
     
-    Task<byte[]> ExportRegistrationToCsv();
     
 }

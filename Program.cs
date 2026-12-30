@@ -11,7 +11,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 
-
 var builder = WebApplication.CreateBuilder(args);
 //regjistrojme CommunityWorkshopContext ne Program
 var connstring =  builder.Configuration.GetConnectionString("Connection");

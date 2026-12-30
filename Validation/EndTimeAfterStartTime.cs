@@ -8,11 +8,17 @@ public class EndTimeAfterStartTimeAttribute : ValidationAttribute
 {
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
     {
-        if (value is null) return ValidationResult.Success;
+        if (value is not DateTime endTime) return ValidationResult.Success;
 
-        var workshop = validationContext.ObjectInstance as WorkshopModel;
+        var start = validationContext.ObjectType.GetProperty("StartTime");
+
+        if (start?.GetValue(validationContext.ObjectInstance) is not DateTime startTime)
+        {
+            return new ValidationResult("Start time nuk u gjend");
+        }
         
-        var endTime = (DateTime) value;
-        return endTime <= workshop.StartTime ? new ValidationResult("EndTime nuk mund te jete pas ores se fillimit") : ValidationResult.Success;
+        return endTime <= startTime ? 
+            new ValidationResult("Koha e mbarimit duhet te jete pas kohes se fillimit") 
+            : ValidationResult.Success;
     }
 }

@@ -26,8 +26,7 @@ public class WorkshopModel
     public DateTime StartTime { get; set; }
         
     public DateTime EndTime { get; set; }
-    
-    
+
     public int Capacity { get; set; }
     
     [Required]
@@ -40,13 +39,25 @@ public class WorkshopModel
     
     public int CategoryId { get; set; }
     
-    public VenueModel Venue { get; set; }
+    public required VenueModel Venue { get; set; }
     
     public int VenueId{get; set;}
 
     public ApplicationUser Organizer { get; set; } = null!;
 
     [ForeignKey("Organizer")] public string OrganizerId { get; set; } = null!;
+
+    public List<RegistrationModel> Registrations { get; set; } = new();
+
+    [NotMapped]
+    public int SeatsLeft => Math.Max(
+        0,
+        Capacity - Registrations.Count(registration =>
+            //marri vetem regjistrimet qe jane aktive dhe qe nuk jane te fshira
+            registration.Status == RegistrationStatus.Active && !registration.IsDeleted));
     
+    [NotMapped]
+    public string Badge => SeatsLeft <= 0 ? "Full" : $"{SeatsLeft} seats left";  
+        
     public bool IsDeleted  { get; set; } =  false;
 }

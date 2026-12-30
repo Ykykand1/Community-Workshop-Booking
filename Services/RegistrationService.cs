@@ -63,9 +63,10 @@ public class RegistrationService : IRegistrationService
         
         var registration = new RegistrationModel
         {
-           WorkshopId = registrationDto.WorkshopId,
-           UserId = registrationDto.UserId,
-           Status = registrationDto.Status
+            WorkshopId = registrationDto.WorkshopId,
+            UserId = registrationDto.UserId,
+            Status = registrationDto.Status,
+            User = null!
         };
 
         await _registrationRepository.AddRegistration(registration);
@@ -100,22 +101,5 @@ public class RegistrationService : IRegistrationService
         return true;
     }
 
-    public async Task<byte[]> ExportRegistrationToCsv()
-    {
-        var registrations = await _registrationRepository.GetAllRegistrations();
-        var file = new StringBuilder();
-
-        file.AppendLine("RegistrationID , WorkshopID , UserID , RegisterdAt , Status");
-        foreach (var registration in registrations)
-        {
-            file.AppendLine(CultureInfo.InvariantCulture, $"{registration.RegistrationId}," +
-                                                          $"{registration.WorkshopId}," +
-                                                          $"{registration.UserId}," +
-                                                          $"{registration.RegisteredAt}," +
-                                                          $"{registration.Status}"
-            );
-        }
-        
-        return Encoding.UTF8.GetBytes(file.ToString());
-    }
+    
 }

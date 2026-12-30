@@ -17,9 +17,9 @@ public class RegistrationModel
     public int WorkshopId { get; set; }
     
     
-    public ApplicationUser User { get; set; }
+    public required ApplicationUser User { get; set; }
     
-    public string UserId { get; set; }
+    public required string UserId { get; set; }
     
     public DateTime RegisteredAt { get; set; } = DateTime.UtcNow;
 

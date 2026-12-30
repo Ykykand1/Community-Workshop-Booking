@@ -16,7 +16,6 @@ public class CheckCapacityAttribute : ValidationAttribute
 
         var capacity = (int)value;
         if (validationContext.ObjectInstance is not WorkshopModel model) return ValidationResult.Success;
-        if (capacity == null) return ValidationResult.Success;
         var venue= database.Venue.FirstOrDefault(v => v.VenueId == model.VenueId );
 
         if (venue is not null && capacity > venue.MaxCapacity)

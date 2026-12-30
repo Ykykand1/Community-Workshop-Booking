@@ -16,12 +16,16 @@ public class WorkshopRepository : IWorkshopRepository
 
     public async Task<List<WorkshopModel>> GetAll()
     {
-        return await _context.Workshop.ToListAsync();
+        return await _context.Workshop
+            .Include(workshop => workshop.Registrations)
+            .ToListAsync();
     }
 
     public async Task<WorkshopModel?> GetById(int id)
     {
-        return await _context.Workshop.FirstOrDefaultAsync(w => w.WorkshopId == id);
+        return await _context.Workshop
+            .Include(workshop => workshop.Registrations)
+            .FirstOrDefaultAsync(workshop => workshop.WorkshopId == id);
     }
 
     public async Task<WorkshopModel> Add(WorkshopModel workshop)

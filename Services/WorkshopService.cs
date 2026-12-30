@@ -31,6 +31,7 @@ public class WorkshopService : IWorkshopService
                 StartTime = workshop.StartTime,
                 EndTime = workshop.EndTime,
                 Capacity = workshop.Capacity,
+                SeatsLeft = workshop.SeatsLeft,
                 Price = workshop.Price,
                 Status = workshop.Status,   
                 CategoryId = workshop.CategoryId,
@@ -58,6 +59,7 @@ public class WorkshopService : IWorkshopService
             StartTime = workshop.StartTime,
             EndTime = workshop.EndTime,
             Capacity = workshop.Capacity,
+            SeatsLeft = workshop.SeatsLeft,
             Price = workshop.Price,
             Status = workshop.Status,
             CategoryId = workshop.CategoryId,
@@ -79,7 +81,8 @@ public class WorkshopService : IWorkshopService
             Status = workshopDto.Status,
             CategoryId = workshopDto.CategoryId,
             VenueId = workshopDto.VenueId,
-            OrganizerId = workshopDto.OrganizerId
+            OrganizerId = workshopDto.OrganizerId,
+            Venue = null!
         };
         
         await _workshopRepository.Add(workshop);
