@@ -10,10 +10,12 @@ namespace Community_Workshop_Booking.Services;
 public class RegistrationService : IRegistrationService
 {
     private readonly IRegistrationRepository _registrationRepository;
+    private readonly IWorkshopRepository _workshopRepository;
     
-    public  RegistrationService(IRegistrationRepository registrationRepository)
+    public  RegistrationService(IRegistrationRepository registrationRepository , IWorkshopRepository workshopRepository)
     {
         _registrationRepository = registrationRepository;
+        _workshopRepository = workshopRepository;
     }
 
     public async Task<List<ReadRegistration>> GetAllRegistrations()
@@ -59,6 +61,18 @@ public class RegistrationService : IRegistrationService
         if (registered)
         {
             throw new InvalidOperationException("Regjistrimi ekziston tashme");
+        }
+        
+        var workshop = await _workshopRepository.GetById(registrationDto.WorkshopId);
+        if (workshop == null)
+        {
+            throw new InvalidOperationException("Workshop nuk ekziston ");
+        }
+
+        if (registrationDto.Status == RegistrationStatus.Active &&
+            workshop.SeatsLeft <= 0)
+        {
+            throw new InvalidOperationException("Regjistrimet per kete workshop jane te mbyllura");
         }
         
         var registration = new RegistrationModel
